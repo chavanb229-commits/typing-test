@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudType | Offline Typing Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Layer -->
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <!-- Glass Card -->
+        <div class="glass-card">
+            
+            <!-- Header & Settings -->
+            <header>
+                <div class="brand">
+                    <h1>Cloud<span>Type</span></h1>
+                </div>
+                <div class="settings">
+                    <div class="setting-group">
+                        <label>Difficulty:</label>
+                        <select id="difficulty-select">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Time:</label>
+                        <button class="time-btn" data-time="30">30s</button>
+                        <button class="time-btn active" data-time="60">60s</button>
+                    </div>
+                    <div class="setting-group">
+                        <button id="sound-toggle" title="Toggle Typing Sound">
+                            <span id="sound-icon">🔊</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="label">Time</span>
+                    <span class="value" id="timer">60</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">WPM</span>
+                    <span class="value" id="wpm">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Mistakes</span>
+                    <span class="value" id="mistakes">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Accuracy</span>
+                    <span class="value" id="accuracy">100%</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+
+            <!-- Typing Area -->
+            <div class="typing-container" id="typing-box">
+                <!-- Text will be injected here as spans -->
+                <div id="text-display" class="text-content"></div>
+                <!-- Hidden input for focus and mobile support -->
+                <input type="text" id="hidden-input" autocomplete="off" autofocus>
+            </div>
+
+            <div class="footer-actions">
+                <button id="restart-btn" class="btn-main">Restart Test</button>
+                <p class="hint">Click the box and start typing to begin.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="modal">
+        <div class="modal-content glass-card">
+            <h2 id="compliment">Excellent Job!</h2>
+            <div class="results-grid">
+                <div class="res-item">
+                    <span class="res-val" id="final-wpm">0</span>
+                    <span class="res-lab">WPM</span>
+                </div>
+                <div class="res-item">
+                    <span class="res-val" id="final-accuracy">0%</span>
+                    <span class="res-lab">Accuracy</span>
+                </div>
+                <div class="res-item">
+                    <span class="res-val" id="final-errors">0</span>
+                    <span class="res-lab">Errors</span>
+                </div>
+            </div>
+            <button id="close-results" class="btn-main">Try Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
